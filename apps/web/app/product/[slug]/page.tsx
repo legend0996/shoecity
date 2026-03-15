@@ -1,0 +1,6 @@
+import Link from 'next/link';
+import { getProduct } from '@/lib/api';
+export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params; const p = await getProduct(slug);
+  return <div className="container-shell py-12"><div className="grid gap-10 lg:grid-cols-2"><div className="card overflow-hidden"><img src={p.images?.[0]?.image_url || '/images/product-placeholder.svg'} alt={p.name} className="w-full" /></div><div className="space-y-6"><div className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-700">{p.category_name}</div><h1 className="text-4xl font-black">{p.name}</h1><div className="text-3xl font-black">KES {p.sale_price ?? p.price}</div><p className="text-stone-600">{p.description}</p><div className="card p-5"><div className="text-sm font-semibold text-stone-500">Variants</div><div className="mt-4 flex flex-wrap gap-2">{p.variants.map((v: any) => <span key={v.id} className="rounded-full border border-stone-300 px-3 py-2 text-sm">{v.color} / {v.size} / Stock {v.stock_quantity}</span>)}</div></div><div className="flex gap-4"><Link href="/login" className="btn-primary">Login to buy</Link><Link href="/checkout" className="btn-secondary">Go to checkout</Link></div></div></div></div>;
+}
